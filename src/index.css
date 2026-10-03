@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Color Palette ─── */
+  --color-pitch-black: #0A0A0A;
+  --color-stark-white: #FFFFFF;
+  --color-canvas-cream: #F4F3EF;
+  --color-safety-orange: #FF4800;
+  --color-electric-blue: #001BFF;
+  --color-hairline-gray: #E2E1DC;
+  --color-subtle-muted: #757575;
+  --color-surface-container: #F0EDEC;
+
+  /* ─── Font Families ─── */
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Instrument Serif", "Playfair Display", serif;
+  --font-mono: "Plus Jakarta Sans", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas-cream text-pitch-black;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+
+  @media (pointer: fine) {
+    * {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    background-color: #FF4800;
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #FF4800;
+    border-radius: 0;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-serif-accent {
+    font-family: var(--font-serif);
+  }
+}

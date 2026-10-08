@@ -87,21 +87,6 @@ export default function Contact() {
                 Phone
               </span>
             </a>
-
-            {/* Download CV */}
-            <a
-              href="https://drive.google.com/drive/folders/1X9wett2Yx8Glqf-dT4LoaHdbfj7bAw2H?usp=sharing"
-              download
-              className="bg-white p-8 border border-gray-200 hover:border-black hover:shadow-md transition-all flex flex-col items-center justify-center space-y-4 group"
-            >
-              <div className="w-16 h-16 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-colors">
-                <Download size={28} />
-              </div>
-              <span className="font-mono font-bold uppercase text-[14px] tracking-widest text-[#111111]">
-                Download CV
-              </span>
-            </a>
-
           </div>
         </motion.div>
       </div>

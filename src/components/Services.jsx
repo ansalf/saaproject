@@ -70,7 +70,7 @@ const services = [
     },
   },
   {
-    id: "SYS_NODE.01",
+    id: "SYS_NODE.04",
     title: "DATA PREPROCESSING & EXPLORATION",
     color: "text-safety-orange",
     hoverColor: "group-hover:text-safety-orange",
@@ -91,7 +91,7 @@ const services = [
     },
   },
   {
-    id: "SYS_NODE.02",
+    id: "SYS_NODE.05",
     title: "APPLIED MACHINE LEARNING & NLP",
     color: "text-pitch-black",
     hoverColor: "group-hover:text-electric-blue",

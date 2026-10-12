@@ -48,7 +48,65 @@ const projects = [
     desc: 'Revamped the main faculty portal and 4 department websites, standardizing templates across all 5 portals. Analyzed user behavior to guide redesign, raising monthly visitors by 59.36%.',
     metric: '+59% VISITORS',
     stack: 'WORDPRESS • UI/UX • CONTENT STRATEGY • ANALYTICS',
-    links: [],
+    links: [
+      {
+        label: 'VISIT Website',
+        url: 'https://ft.um.ac.id/',
+      },
+    ],
+  },
+  {
+    num: '004',
+    category: 'NLP & MACHINE LEARNING',
+    badge: { label: 'THESIS RESEARCH', color: 'bg-electric-blue' },
+    title: 'KLASIFIKASI BERT MULTI-LABEL DATASET PADA SDG MAPPING ELSEVIER',
+    desc: 'Classifying 138.784 Elsevier publications into multi-label SDG categories using hyperparameter-optimized BERT (AdamW) to resolve semantic overlap in complex datasets.',
+    metric: 'OPTIMIZED BERT',
+    stack: 'BERT • PYTORCH • ADAMW • RADAM • MULTI-LABEL NLP',
+    links: [
+      {
+        label: 'EDA NOTEBOOK',
+        url: 'https://drive.google.com/file/d/1MbRXvu6R306eB-cL3zf6kJO35use7pg0/view?usp=sharing',
+      },
+      {
+        label: 'UNION NOTEBOOK',
+        url: 'https://drive.google.com/file/d/1LLV0knUn98lwsE9yeuv0gx4eYJGsCOcm/view?usp=sharing',
+      },
+      {
+        label: 'MULTI-LABEL MODELING',
+        url: 'https://colab.research.google.com/drive/1gl5xuCeZDHHGWIONCkEPfvEe9SoNbGr9?usp=sharing',
+      },
+    ],
+  },
+  {
+    num: '006',
+    category: 'NLP',
+    badge: { label: 'UNPUBLISHED JOURNAL', color: 'bg-pitch-black' },
+    title: 'PENGEMBANGAN MODEL RINGKASAN TEKS ABSTRAKTIF BERBASIS BI-LSTM DAN ATTENTION UNTUK CERITA MAHABHARATA',
+    desc: 'PENGEMBANGAN MODEL RINGKASAN TEKS ABSTRAKTIF BERBASIS BI-LSTM DAN ATTENTION UNTUK CERITA MAHABHARATA',
+    metric: 'SCRAPING',
+    stack: 'PYTHON • TENSORFLOW • KERAS • BI-LSTM • PANDAS • NUMPY • SCIKIT-LEARN • MATPLOTLIB • RE • HEAPQ',
+    links: [
+      {
+        label: 'VIEW COLAB',
+        url: 'https://colab.research.google.com/drive/1Bs3LEA609J60jqmcvLi8f7euR-qJoXvG?usp=sharing',
+      },
+    ],
+  },
+  {
+    num: '007',
+    category: 'Data Analyst',
+    badge: { label: 'Data Visualization', color: 'bg-pitch-black' },
+    title: 'Sales Dashboard',
+    desc: 'An interactive executive sales dashboard built using Looker Studio to visualize comprehensive business metrics, including total sales (4.9bn), profit performance, order volume, customer segmentation, regional breakdown, and top-performing product performance tables.',
+    metric: 'LOOKER STUDIO',
+    stack: 'LOOKER STUDIO • GOOGLE DATA STUDIO • DATA VISUALIZATION • SQL • BUSINESS INTELLIGENCE',
+    links: [
+      {
+        label: 'VIEW Looker Studio',
+        url: 'https://datastudio.google.com/s/gg_GuPkxZvY',
+      },
+    ],
   },
 ]
 

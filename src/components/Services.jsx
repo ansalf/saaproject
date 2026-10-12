@@ -69,6 +69,66 @@ const services = [
       focus: "Timely Delivery & Alignment",
     },
   },
+  {
+    id: "SYS_NODE.01",
+    title: "DATA PREPROCESSING & EXPLORATION",
+    color: "text-safety-orange",
+    hoverColor: "group-hover:text-safety-orange",
+    desc: "Structuring and cleaning raw datasets, conducting exploratory analysis, and tracking evaluation metrics using Python.",
+    tags: [
+      "Python (Pandas & NumPy)",
+      "Data Cleaning & Wrangling",
+      "Exploratory Data Analysis",
+      "Statistical Metrics",
+      "Data Visualization",
+      "Model Evaluation",
+    ],
+    icon: BarChart3,
+    metrics: {
+      mode: "DATA CLEANING & EDA",
+      status: "COMPLETED",
+      focus: "Wrangling & Statistical EDA",
+    },
+  },
+  {
+    id: "SYS_NODE.02",
+    title: "APPLIED MACHINE LEARNING & NLP",
+    color: "text-pitch-black",
+    hoverColor: "group-hover:text-electric-blue",
+    desc: "Fine-tuning transformer models and building machine learning pipelines for automated text classification and semantic analysis.",
+    tags: [
+      "RoBERTa SDG Classifier",
+      "PyTorch Pipeline",
+      "BERT Fine-Tuning",
+      "Python Engineering",
+      "Model Optimization",
+    ],
+    icon: Brain,
+    metrics: {
+      mode: "NLP & MODELING",
+      status: "OPTIMIZING",
+      focus: "BERT & RoBERTa Tuning",
+    },
+  },
+  {
+    id: "SYS_NODE.03",
+    title: "WEB DEVELOPMENT & UI DESIGN",
+    color: "text-pitch-black",
+    hoverColor: "group-hover:text-electric-blue",
+    desc: "Building clean, responsive landing pages and structured Webflow CMS to deliver modern, fast-loading digital presences.",
+    tags: [
+      "React & Webflow",
+      "Responsive Layouts",
+      "Custom CSS/JS",
+      "Interaction Design",
+    ],
+    icon: Code2,
+    metrics: {
+      mode: "FRONTEND & INTERACTION",
+      status: "DEPLOYED",
+      focus: "Responsive Portfolio Architecture",
+    },
+  },
 ];
 
 export default function Services() {

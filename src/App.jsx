@@ -12,7 +12,7 @@ import CustomCursor from './components/CustomCursor'
 
 export default function App() {
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="relative overflow-x-clip">
       <CustomCursor />
       <Navbar />
       <main>

@@ -69,66 +69,6 @@ const services = [
       focus: "Timely Delivery & Alignment",
     },
   },
-  {
-    id: "SYS_NODE.01",
-    title: "DATA PREPROCESSING & EXPLORATION",
-    color: "text-safety-orange",
-    hoverColor: "group-hover:text-safety-orange",
-    desc: "Structuring and cleaning raw datasets, conducting exploratory analysis, and tracking evaluation metrics using Python.",
-    tags: [
-      "Python (Pandas & NumPy)",
-      "Data Cleaning & Wrangling",
-      "Exploratory Data Analysis",
-      "Statistical Metrics",
-      "Data Visualization",
-      "Model Evaluation",
-    ],
-    icon: BarChart3,
-    metrics: {
-      mode: "DATA CLEANING & EDA",
-      status: "COMPLETED",
-      focus: "Wrangling & Statistical EDA",
-    },
-  },
-  {
-    id: "SYS_NODE.02",
-    title: "APPLIED MACHINE LEARNING & NLP",
-    color: "text-pitch-black",
-    hoverColor: "group-hover:text-electric-blue",
-    desc: "Fine-tuning transformer models and building machine learning pipelines for automated text classification and semantic analysis.",
-    tags: [
-      "RoBERTa SDG Classifier",
-      "PyTorch Pipeline",
-      "BERT Fine-Tuning",
-      "Python Engineering",
-      "Model Optimization",
-    ],
-    icon: Brain,
-    metrics: {
-      mode: "NLP & MODELING",
-      status: "OPTIMIZING",
-      focus: "BERT & RoBERTa Tuning",
-    },
-  },
-  {
-    id: "SYS_NODE.03",
-    title: "WEB DEVELOPMENT & UI DESIGN",
-    color: "text-pitch-black",
-    hoverColor: "group-hover:text-electric-blue",
-    desc: "Building clean, responsive landing pages and structured Webflow CMS to deliver modern, fast-loading digital presences.",
-    tags: [
-      "React & Webflow",
-      "Responsive Layouts",
-      "Custom CSS/JS",
-      "Interaction Design",
-    ],
-    icon: Code2,
-    metrics: {
-      mode: "FRONTEND & INTERACTION",
-      status: "DEPLOYED",
-      focus: "Responsive Portfolio Architecture",
-    },
-  },
 ];
 
 export default function Services() {
@@ -198,18 +138,18 @@ export default function Services() {
           ))}
         </div>
 
-        {/* Right: Data Analytics Visualizer Card */}
+        {/* Right: Technical Capabilities Visualizer Card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="lg:col-span-5 lg:sticky lg:top-28 bg-[#111111] text-white p-8 border border-gray-800 flex flex-col justify-between min-h-[420px] font-mono"
+          className="lg:col-span-5 lg:sticky lg:top-28 self-start z-10 bg-[#111111] text-white p-8 border border-gray-800 flex flex-col justify-between min-h-[420px] font-mono shadow-2xl"
         >
           {/* Card Top Header */}
           <div className="flex items-center justify-between border-b border-gray-800 pb-4 text-[11px] tracking-widest text-gray-400 uppercase">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#FF4500] animate-ping" />
-              ANALYTICS_NODE
+              CAPABILITY_NODE
             </span>
             <span>{activeService.id}</span>
           </div>

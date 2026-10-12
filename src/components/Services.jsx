@@ -110,25 +110,6 @@ const services = [
       focus: "BERT & RoBERTa Tuning",
     },
   },
-  {
-    id: "SYS_NODE.03",
-    title: "WEB DEVELOPMENT & UI DESIGN",
-    color: "text-pitch-black",
-    hoverColor: "group-hover:text-electric-blue",
-    desc: "Building clean, responsive landing pages and structured Webflow CMS to deliver modern, fast-loading digital presences.",
-    tags: [
-      "React & Webflow",
-      "Responsive Layouts",
-      "Custom CSS/JS",
-      "Interaction Design",
-    ],
-    icon: Code2,
-    metrics: {
-      mode: "FRONTEND & INTERACTION",
-      status: "DEPLOYED",
-      focus: "Responsive Portfolio Architecture",
-    },
-  },
 ];
 
 export default function Services() {

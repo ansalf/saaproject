@@ -1,0 +1,394 @@
+@import "tailwindcss";
+@source not "../archive";
+
+@theme {
+  --color-ground: #e6ece4;
+  --color-paper: #fafcf8;
+  --color-ink: #12322a;
+  --color-moss: #48625a; /* secondary text on ground/paper */
+
+  --font-display: "Anybody", "Arial Black", sans-serif;
+  --font-sans: "Onest", system-ui, sans-serif;
+
+  --text-name: clamp(2.6rem, 6.6vw, 6.5rem);
+  --text-name--line-height: 0.98;
+  --text-section: clamp(2rem, 4.4vw, 4rem);
+  --text-section--line-height: 1.04;
+  --text-panel: clamp(1.5rem, 2.6vw, 2.25rem);
+  --text-panel--line-height: 1.1;
+  --text-tile: 1.0625rem;
+  --text-tile--line-height: 1.25;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.4;
+}
+
+/* Colour is information: one tone per kind of work. */
+[data-tone="cms"] {
+  --tone: #ff9ccb;
+}
+[data-tone="web"] {
+  --tone: #8cc4ff;
+}
+[data-tone="data"] {
+  --tone: #ffd640;
+}
+[data-tone="games"] {
+  --tone: #8fe388;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3.5vw, 3.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.375rem;
+    border: 2px solid currentColor;
+    border-radius: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn:hover {
+    background: rgb(18 50 42 / 0.1);
+  }
+  .btn-solid {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-solid:hover {
+    background: #1f4d41;
+  }
+  .btn-tone {
+    border-color: transparent;
+    background: var(--tone);
+    color: var(--color-ink);
+  }
+  .btn-tone:hover {
+    background: var(--color-paper);
+  }
+  .on-dark.btn:not(.btn-tone):hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s;
+  }
+  .icon-btn:hover {
+    background: rgb(18 50 42 / 0.12);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The title is the button; its ::after makes the whole card clickable. */
+  .card-button {
+    text-align: left;
+  }
+  .card-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 1.25rem;
+  }
+  .card-button:focus-visible {
+    outline: none;
+  }
+  .card-button:focus-visible::after {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Aperture hero: the name as a window, a round lens, and open page around them. */
+  .aperture-hero {
+    --lens: min(46vw, 24svh);
+    position: relative;
+    padding: 1.25rem 1rem 6rem;
+    overflow: clip;
+  }
+  .aperture-letters {
+    position: relative;
+    width: min(100%, 42svh * var(--ratio));
+    aspect-ratio: var(--ratio);
+  }
+  .aperture-lens {
+    position: relative;
+    width: var(--lens);
+    height: var(--lens);
+    margin: 2.75rem 1.25rem 2rem auto;
+  }
+  .aperture-ring {
+    position: absolute;
+    inset: -1.125rem;
+  }
+  .aperture-option {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    translate: calc(-100% + 0.5rem) -50%;
+  }
+  .aperture-copy {
+    position: relative;
+    margin-top: 1rem;
+  }
+  @media (max-width: 22.5rem) {
+    .aperture-lens {
+      margin-right: 1rem;
+    }
+    .aperture-option {
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .aperture-hero {
+      --lens: clamp(13rem, 33svh, 27rem);
+      height: 100svh;
+      min-height: 40rem;
+      padding: clamp(1.5rem, 4svh, 3rem) clamp(2rem, 3.5vw, 3.5rem) 0;
+    }
+    .aperture-letters {
+      width: min(100%, 52svh * var(--ratio));
+    }
+    .aperture-copy {
+      position: absolute;
+      bottom: 7.5rem;
+      left: clamp(2rem, 3.5vw, 3.5rem);
+    }
+    .aperture-lens {
+      position: absolute;
+      right: clamp(3.5rem, 6vw, 7rem);
+      bottom: 2.5rem;
+      margin: 0;
+    }
+    .aperture-ring {
+      inset: -1.75rem;
+    }
+    .aperture-option {
+      gap: 1.125rem;
+      font-size: 1rem;
+    }
+  }
+
+  /* Hero: one framed picture with two notches cut out of opposite corners.
+     The frame stops above the dock, so the dock has its own lane. */
+  .hero-frame {
+    --r: 1.75rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    overflow: clip;
+  }
+  .hero-stage {
+    position: relative;
+    height: 52svh;
+    min-height: 20rem;
+    overflow: hidden;
+    border-radius: var(--r);
+    background: var(--color-ink);
+  }
+  .hero-switcher,
+  .hero-plate {
+    z-index: 2;
+    background: var(--color-ground);
+  }
+  .hero-switcher {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.75rem 0.75rem 0.5rem 0.5rem;
+    border-bottom-left-radius: var(--r);
+  }
+  .hero-plate {
+    padding: 1.5rem 0.25rem 1rem;
+  }
+  .hero-caption {
+    position: absolute;
+    z-index: 3;
+    max-width: calc(100% - 3rem);
+    top: calc(max(52svh, 20rem) - 0.25rem);
+    right: 1.5rem;
+    translate: 0 -100%;
+  }
+  /* Concave corners where a notch meets the picture. */
+  .hero-switcher::before,
+  .hero-switcher::after,
+  .hero-plate::before,
+  .hero-plate::after {
+    content: "";
+    position: absolute;
+    width: var(--r);
+    height: var(--r);
+    pointer-events: none;
+  }
+  .hero-switcher::before,
+  .hero-switcher::after {
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), var(--color-ground) var(--r));
+  }
+  .hero-switcher::before {
+    top: 0.75rem;
+    left: calc(-1 * var(--r) + 0.5px);
+  }
+  .hero-switcher::after {
+    right: 0.75rem;
+    bottom: calc(-1 * var(--r) + 0.5px);
+  }
+  .hero-plate::before,
+  .hero-plate::after {
+    display: none;
+    background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), var(--color-ground) var(--r));
+  }
+  @media (min-width: 64rem) {
+    .hero-frame {
+      height: 100svh;
+      min-height: 42rem;
+      padding-bottom: 6.25rem;
+    }
+    .hero-stage {
+      flex: 1;
+      height: auto;
+    }
+    .hero-plate {
+      position: absolute;
+      bottom: 6.25rem;
+      left: 0;
+      padding: 2rem 3rem 0.5rem 2rem;
+      border-top-right-radius: var(--r);
+    }
+    .hero-plate::before,
+    .hero-plate::after {
+      display: block;
+    }
+    .hero-plate::before {
+      top: calc(-1 * var(--r) + 0.5px);
+      left: 0.75rem;
+    }
+    .hero-plate::after {
+      right: calc(-1 * var(--r) + 0.5px);
+      bottom: 0;
+    }
+    .hero-caption {
+      top: auto;
+      right: 2.25rem;
+      bottom: 7.75rem;
+      translate: none;
+    }
+  }
+
+  .cover {
+    container-type: inline-size;
+  }
+
+  /* Work canvas: 4 columns (2 on phones), fixed rows, cards declare their span. */
+  .canvas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 13.5rem;
+    grid-auto-flow: dense;
+    gap: 0.75rem;
+  }
+  @media (min-width: 64rem) {
+    .canvas {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 17rem;
+      gap: 1rem;
+    }
+  }
+  .zoom {
+    transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .group:hover .zoom {
+    scale: 1.04;
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--color-ink);
+  }
+  .modal::backdrop {
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zoom {
+    transition: none;
+  }
+}

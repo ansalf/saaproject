@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@source not "../archive";
+
+@theme {
+  --color-obsidian: #0f1113; /* page */
+  --color-plate: #181b1e; /* raised surface */
+  --color-steel: #3d444b; /* hairlines, never text */
+  --color-ash: #9da3a8; /* secondary text on obsidian/plate */
+  --color-bone: #e6e1d6; /* primary text */
+  --color-signal: #ff6a13; /* the only accent: active, live, action */
+
+  --font-display: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Martian Mono", ui-monospace, Menlo, monospace;
+
+  --text-section: clamp(3.25rem, 9vw, 8.5rem);
+  --text-section--line-height: 0.84;
+  --text-panel: clamp(2.25rem, 4.4vw, 4rem);
+  --text-panel--line-height: 0.88;
+  --text-cell: clamp(1.375rem, 2vw, 1.875rem);
+  --text-cell--line-height: 1;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    background: var(--color-obsidian);
+    color: var(--color-bone);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-stretch: 87.5%;
+    font-size: 0.875rem;
+    padding-bottom: 3.25rem; /* mobile nav rail */
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-obsidian);
+  }
+  @media (min-width: 64rem) {
+    body {
+      padding-bottom: 0;
+      padding-left: 4rem; /* desktop nav rail */
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border: 1px solid currentColor;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.12s, color 0.12s;
+  }
+  .btn:hover {
+    background: var(--color-bone);
+    color: var(--color-obsidian);
+  }
+  .btn-signal {
+    border-color: var(--color-signal);
+    background: var(--color-signal);
+    color: var(--color-obsidian);
+  }
+  .on-signal {
+    border-color: var(--color-obsidian);
+    color: var(--color-obsidian);
+  }
+  .on-signal:hover {
+    background: var(--color-obsidian);
+    color: var(--color-bone);
+  }
+  .on-signal:focus-visible {
+    outline-color: var(--color-obsidian);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    outline-offset: -4px;
+    transition: background-color 0.12s, color 0.12s;
+  }
+  .icon-btn:hover {
+    background: var(--color-signal);
+    color: var(--color-obsidian);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .hazard {
+    background: repeating-linear-gradient(-45deg, var(--color-obsidian) 0 1.25rem, var(--color-signal) 1.25rem 2.5rem);
+  }
+
+  /* Hero: two plates of type that slam apart to open a slit onto the work.
+     The divisors are the measured widths, in em, of ALIFIA PUTRI and ANISSA. */
+  .rig {
+    --name: min((100vw - 2.25rem) / 2.86, 19svh);
+    --travel: 11svh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    border-bottom: 1px solid var(--color-steel);
+    /* exposed structural grid */
+    background: repeating-linear-gradient(90deg, rgb(61 68 75 / 0.35) 0 1px, transparent 1px calc(100% / 6));
+  }
+  .rig-line {
+    display: block;
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--name);
+    line-height: 0.84;
+    letter-spacing: -0.005em;
+    /* Room for round letters, which overshoot the line box the mask is cut to. */
+    padding-block: 0.05em;
+    margin-block: -0.05em;
+    /* The stencil cut: one razor line through solid letters, so the name stays readable. */
+    mask: linear-gradient(#000 0 57%, transparent 57% 59.5%, #000 59.5%);
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .rig-slit {
+    position: relative;
+    display: grid;
+    border-block: 1px solid var(--color-steel);
+    background: var(--color-plate);
+  }
+  .rig-feed {
+    position: relative;
+    height: 22svh;
+    min-height: 9rem;
+    overflow: hidden;
+  }
+  @media (min-width: 64rem) {
+    .rig {
+      --name: min((100vw - 9.5rem) / 4.68, 32svh);
+      --travel: 17svh;
+      height: 100svh;
+      min-height: 40rem;
+    }
+    .rig-line {
+      line-height: 0.8;
+    }
+    .rig-slit {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: minmax(15rem, 21%) 1fr;
+    }
+    .rig-feed {
+      height: auto;
+      min-height: 0;
+    }
+  }
+
+  /* Registration marks on the four corners of a positioned box. */
+  .marks::before,
+  .marks::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: 0.75rem;
+    pointer-events: none;
+    --m: linear-gradient(var(--color-signal), var(--color-signal));
+    background:
+      var(--m) 0 0 / 0.875rem 2px, var(--m) 0 0 / 2px 0.875rem,
+      var(--m) 100% 100% / 0.875rem 2px, var(--m) 100% 100% / 2px 0.875rem;
+    background-repeat: no-repeat;
+  }
+  .marks::after {
+    background:
+      var(--m) 100% 0 / 0.875rem 2px, var(--m) 100% 0 / 2px 0.875rem,
+      var(--m) 0 100% / 0.875rem 2px, var(--m) 0 100% / 2px 0.875rem;
+    background-repeat: no-repeat;
+  }
+
+  /* Rack: every blade is full size and only slides, so opening one is pure transform.
+     Blade width = open width minus one spine, which makes "closed" exactly 100%. */
+  .rack {
+    --spine: 3.5rem;
+    position: relative;
+    height: calc(21rem + (var(--n) - 1) * var(--spine));
+    overflow: clip;
+    border: 1px solid var(--color-steel);
+  }
+  .blade {
+    position: absolute;
+    top: calc(var(--i) * var(--spine));
+    left: 0;
+    width: 100%;
+    height: calc(100% - var(--n) * var(--spine));
+  }
+  .blade-body {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100% + var(--spine));
+    background: var(--color-plate);
+  }
+  .blade-spine {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--spine);
+    padding-inline: 1rem;
+    border-top: 1px solid var(--color-steel);
+    text-align: left;
+  }
+  @media (min-width: 64rem) {
+    .rack {
+      --spine: 5rem;
+      height: clamp(30rem, 74svh, 44rem);
+    }
+    .blade {
+      top: 0;
+      left: calc(var(--i) * var(--spine));
+      width: calc(100% - var(--n) * var(--spine));
+      height: 100%;
+    }
+    .blade-body {
+      flex-direction: row;
+      width: calc(100% + var(--spine));
+      height: 100%;
+    }
+    .blade-spine {
+      writing-mode: vertical-rl;
+      width: var(--spine);
+      height: 100%;
+      padding: 1.25rem 0;
+      border-top: 0;
+      border-left: 1px solid var(--color-steel);
+    }
+  }
+
+  .cover {
+    container-type: inline-size;
+  }
+
+  .sweep {
+    position: absolute;
+    inset: 0;
+    background: var(--color-signal);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.28s cubic-bezier(0.8, 0, 0.1, 1);
+  }
+  .group:hover .sweep,
+  .group:focus-visible .sweep {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--color-bone);
+  }
+  .modal::backdrop {
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sweep {
+    transition: none;
+  }
+}

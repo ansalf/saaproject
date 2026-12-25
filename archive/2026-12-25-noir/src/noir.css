@@ -1,0 +1,283 @@
+/*
+ * The black look, for everything except the "Pick a skill, light the wall" section.
+ * It is scoped to .noir: shared tokens get new values in there, and the originals in
+ * index.css stay as they are because that section is built on them.
+ */
+
+html {
+  background: #000;
+}
+
+/* System fonts scaled to the web fonts' widths, so nothing moves when those arrive. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Playfair Fallback";
+  src: local("Times New Roman Italic"), local("Times New Roman");
+  size-adjust: 104%;
+  ascent-override: 104%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
+@layer components {
+  .noir {
+    --color-ground: #000;
+    --color-panel: #0e0e0e;
+    --color-raised: #1b1b1b;
+    --color-line: #333;
+    --color-text: #eee;
+    --color-muted: #999;
+    --color-accent: #fff;
+    --font-display: "Inter", "Inter Fallback", system-ui, sans-serif;
+    --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+    --edge: linear-gradient(147deg, #6e6e6e, #333 41%);
+
+    background: #000;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+  .noir :is(h1, h2, h3) {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  /* Drawn project covers keep their own typeface. */
+  .noir .art {
+    --font-display: "Funnel Display", system-ui, sans-serif;
+  }
+
+  /* Type */
+  .n-serif {
+    font-family: "Playfair Display", "Playfair Fallback", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+  .n-h1 {
+    font-size: clamp(3.25rem, min(9.7vw, 15.5svh), 9.5rem);
+    line-height: 0.88;
+  }
+  .noir .n-h1 {
+    font-weight: 400;
+    letter-spacing: -0.06em;
+  }
+  .n-h2 {
+    font-size: clamp(2.5rem, 4.45vw, 4.5rem);
+    line-height: 1.125;
+  }
+  /* White fading to grey through the letters. Padding keeps descenders and italics inside the paint. */
+  .n-fade {
+    padding: 0.05em 0.12em 0.2em 0;
+    margin: -0.05em -0.12em -0.2em 0;
+    background: linear-gradient(97deg, #fff 30%, #999);
+    background-clip: text;
+    color: transparent;
+  }
+  .n-fade-up {
+    background-image: linear-gradient(178deg, #999 15%, #fff 72%);
+  }
+  .n-fade-down {
+    background-image: linear-gradient(#fff, #999);
+  }
+
+  /* Layout */
+  .n-wrap {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5.5rem);
+  }
+  .n-bleed {
+    width: 100%;
+    max-width: 112rem;
+    margin-inline: auto;
+    padding-inline: clamp(0.5rem, 1.67vw, 1.5rem);
+  }
+
+  /* Small parts */
+  .n-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 2.75rem;
+    padding-inline: 1.5rem;
+    border-radius: 100px;
+    background: #1b1b1b;
+    box-shadow: inset 1.5px 1.5px 2px rgb(255 255 255 / 0.15);
+    font-size: 0.875rem;
+  }
+  .n-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding-inline: 1.5rem;
+    border-radius: 100px;
+    background: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(24px);
+    font-size: 0.875rem;
+  }
+  .n-round {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 100px;
+    background: #1b1b1b;
+    box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.25);
+    transition: background-color 0.25s;
+  }
+  .n-round:hover {
+    background: #333;
+  }
+  .noir .btn {
+    min-height: 3.25rem;
+    padding-inline: 2rem;
+    border-radius: 100px;
+    background: #1b1b1b;
+    box-shadow: inset 1px 1px 1.5px rgb(255 255 255 / 0.22);
+  }
+  .noir .btn:hover {
+    background: #2b2b2b;
+  }
+  .noir .btn-accent {
+    background: linear-gradient(#fff, #cecece);
+    color: #1b1b1b;
+    box-shadow: none;
+  }
+  .noir .btn-accent:hover {
+    background: #fff;
+  }
+
+  /* Surfaces. The 1px gradient edge is a masked layer, so the inside can be see-through. */
+  .n-edge {
+    position: relative;
+  }
+  .n-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--edge);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  .n-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(1.75rem, 3.9vw, 3.5rem);
+  }
+  .n-dots {
+    background: radial-gradient(circle, rgb(255 255 255 / 0.3) 1px, transparent 1.5px) 0 0 / 1.5rem 1.5rem;
+  }
+
+  /* Hero */
+  .n-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    background: radial-gradient(42rem 26rem at 0 0, rgb(255 255 255 / 0.2), transparent);
+  }
+  .n-fan {
+    --w: clamp(9rem, 40vw, 14rem);
+    position: relative;
+    height: calc(var(--w) * 2);
+    margin-top: 5rem;
+  }
+  /* A dark arch with light along its rim; the phones stand inside it. */
+  .n-arch {
+    position: absolute;
+    top: -3rem;
+    left: 50%;
+    width: calc(var(--w) * 2.9);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% 0;
+    background: radial-gradient(80% 60% at 50% 0, rgb(255 255 255 / 0.22), transparent 70%), #050505;
+    box-shadow:
+      inset 0 2px 2px rgb(255 255 255 / 0.75),
+      inset 0 26px 50px -18px rgb(255 255 255 / 0.35),
+      0 -30px 140px rgb(255 255 255 / 0.13);
+  }
+  .n-phone {
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--w) / 2);
+    width: var(--w);
+    aspect-ratio: 390 / 844;
+    overflow: hidden;
+    border: 0.375rem solid #0b0b0b;
+    border-radius: 2rem;
+    background: #111;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35), 0 30px 60px -10px #000;
+  }
+  @media (min-width: 64rem) {
+    .n-hero {
+      height: max(100svh, 42rem);
+      max-height: 72rem;
+    }
+    .n-fan {
+      --w: min(14.5vw, 25svh);
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 38svh;
+      min-height: 16rem;
+      margin: 0;
+    }
+  }
+
+  /* Projects */
+  .n-stage {
+    background:
+      radial-gradient(60% 70% at 50% 40%, color-mix(in oklab, var(--glow) 42%, #17171a), transparent),
+      linear-gradient(#141416, #1d1d20);
+  }
+  .n-stage :is(.window, .phone) {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 50px 90px -20px rgb(0 0 0 / 0.8);
+  }
+  .n-frost {
+    background: linear-gradient(transparent, rgb(20 20 20 / 0.9) 62%);
+    backdrop-filter: blur(6px);
+    mask: linear-gradient(transparent, #000 32%);
+  }
+
+  /* Form */
+  .n-field {
+    display: block;
+    width: 100%;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid #555;
+    background: none;
+    transition: border-color 0.25s;
+  }
+  .n-field::placeholder {
+    color: #8c8c8c;
+  }
+  .n-field:focus {
+    border-color: #fff;
+  }
+
+  .noir .lit {
+    border-radius: 2rem;
+    background:
+      radial-gradient(70% 45% at 50% 0%, color-mix(in oklab, var(--glow) 30%, transparent), transparent),
+      #0e0e0e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n-round {
+    transition: none;
+  }
+}

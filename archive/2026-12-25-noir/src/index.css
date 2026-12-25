@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@source not "../archive";
+
+@theme {
+  --color-ground: #0b1114; /* page */
+  --color-panel: #121b1f; /* first layer */
+  --color-raised: #1b272c; /* second layer: windows, tray */
+  --color-line: #2a393f; /* 1px borders, never text */
+  --color-text: #f1f5f4;
+  --color-muted: #a3b4b6; /* secondary text */
+  --color-accent: #ffd35c; /* active state and main action */
+
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-sans: "Funnel Sans", system-ui, sans-serif;
+
+  --text-hero: clamp(3.5rem, min(8.8vw, 14svh), 9.5rem);
+  --text-hero--line-height: 0.93;
+  --text-section: clamp(2.75rem, 7vw, 7rem);
+  --text-section--line-height: 0.95;
+  --text-feature: clamp(2.5rem, 5vw, 5rem);
+  --text-feature--line-height: 0.97;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    background: var(--color-ground);
+    color: var(--color-text);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ground);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.14);
+    transition: background-color 0.25s, translate 0.25s;
+  }
+  .btn:hover {
+    background: rgb(255 255 255 / 0.14);
+    translate: 0 -2px;
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    color: var(--color-ground);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 10px 30px -10px rgb(255 211 92 / 0.45);
+  }
+  .btn-accent:hover {
+    background: #ffe08c;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    color: var(--color-muted);
+    transition: color 0.2s;
+  }
+  .link:hover {
+    color: var(--color-text);
+  }
+
+  /* A lit surface: panel colour, the project's own light, and a bright top edge. */
+  .lit {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(90% 80% at var(--lx, 70%) var(--ly, 100%), color-mix(in oklab, var(--glow) 75%, transparent), transparent 80%),
+      linear-gradient(color-mix(in oklab, var(--glow) 34%, var(--color-panel)), var(--color-panel));
+  }
+  .lit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.2);
+  }
+
+  /* Browser window and phone, holding captures of the real pages. */
+  .window {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: var(--color-raised);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 40px 80px -20px rgb(0 0 0 / 0.7);
+  }
+  .window-bar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    height: 2.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .window-view {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    container-type: size;
+    background: var(--color-panel);
+  }
+  .phone {
+    overflow: hidden;
+    aspect-ratio: 390 / 844;
+    border: 0.375rem solid #0a0f11;
+    border-radius: 1.75rem;
+    background: var(--color-panel);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 30px 60px -15px rgb(0 0 0 / 0.75);
+  }
+  /* Long page: --pan 0 shows its top, 1 its end. Hovering a card glides it down. */
+  .page {
+    width: 100%;
+    height: auto;
+    transform: translateY(calc((100cqh - 100%) * var(--pan, 0)));
+  }
+  .card .page {
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card .phone {
+    transition: translate 0.8s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card .media {
+    transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .card:hover .page {
+      --pan: 1;
+      transition: transform 5s cubic-bezier(0.45, 0, 0.35, 1);
+    }
+    .card:hover .phone {
+      translate: 0 -6%;
+      rotate: -2deg;
+    }
+    .card:hover .media {
+      scale: 1.06;
+    }
+  }
+
+  /* The title is the button; its ::after makes the whole card clickable. */
+  .card-button {
+    text-align: left;
+  }
+  .card-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: 1.75rem;
+  }
+  .card-button:focus-visible {
+    outline: none;
+  }
+  .card-button:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -5px;
+  }
+
+  /* Hero: type and stage overlap on wide screens, stack on small ones. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+  }
+  .hero-stage {
+    position: relative;
+    height: 74vw;
+    margin: 2.5rem 1rem 3rem;
+    perspective: 1600px;
+  }
+  .hero-window {
+    position: absolute;
+    inset: 0 0 12% 0;
+  }
+  .hero-phone {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: 26%;
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      min-height: max(100svh, 46rem);
+    }
+    .hero-stage {
+      position: absolute;
+      z-index: -1;
+      top: 6.5rem;
+      right: -3vw;
+      bottom: 6.5rem;
+      width: 60vw;
+      height: auto;
+      margin: 0;
+    }
+    .hero-window {
+      inset: 0;
+      /* the headline runs over this edge */
+      mask: linear-gradient(90deg, rgb(0 0 0 / 0.25), #000 22%);
+    }
+    .hero-phone {
+      right: 9vw;
+      bottom: 1.5rem;
+      width: min(13.5vw, 25svh);
+    }
+  }
+
+  .art {
+    container-type: size;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .drawer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    color: var(--color-text);
+  }
+  .drawer::backdrop {
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .card .page,
+  .card .phone,
+  .card .media {
+    transition: none !important;
+  }
+  .btn:hover {
+    translate: none;
+  }
+  .card:hover .page {
+    --pan: 0;
+  }
+  .card:hover .phone,
+  .card:hover .media {
+    translate: none;
+    rotate: none;
+    scale: none;
+  }
+}

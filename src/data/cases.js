@@ -248,7 +248,7 @@ const cases = {
     problem: 'Presenting rich architectural photography without cluttering the browsing experience.',
     approach: 'Designed a responsive Webflow CMS gallery with editorial typography.',
     result: 'A live inspiration platform for Indonesian home design.',
-    gallery: ['/projects/inspirahoms-2.png'],
+    gallery: ['/projects/inspirahoms-2.png', '/projects/inspirahoms-3.png'],
   },
   flowa: {
     role: 'Webflow development and animations',

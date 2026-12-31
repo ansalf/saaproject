@@ -37,7 +37,7 @@ export const projects = [
     year: '2025',
     category: 'Webflow & Interactions',
     badge: 'Webflow Build',
-    image: 'zMYuba8CYwUYLDX53ALDUVQD2Uc.png',
+    image: '/projects/stravy.png',
     headline: 'Scalable Webflow Architecture with Lottie & Particle Motion',
     detail:
       'Structured, responsive Webflow build using global classes, custom toggle interactions, Lottie animations, and embedded particle effects.',
@@ -54,7 +54,7 @@ export const projects = [
     year: '2025',
     category: 'Brand & Webflow Development',
     badge: 'Brand Transformation',
-    image: '3aeBHlFjcQ8trW4zEDAHqO6HcH4.png',
+    image: '/projects/seogorilla.png',
     headline: 'Full Brand Transformation & Custom Webflow Platform',
     detail:
       'Collaboration with Fabric delivering logo design, visual identity, and a high-performance custom Webflow website with intuitive UX.',
@@ -63,6 +63,7 @@ export const projects = [
   },
   {
     id: 'weather-liquid-glass',
+    image: '/projects/weather-liquid-glass.png',
     glow: '#3f9cc4',
     group: 'web',
     title: 'Weather Liquid Glass',
@@ -85,6 +86,7 @@ export const projects = [
   },
   {
     id: 'zineme',
+    image: '/projects/zineme.png',
     glow: '#f0587f',
     group: 'web',
     title: 'ZineMe',
@@ -138,7 +140,7 @@ export const projects = [
     year: '2024',
     category: 'IoT & Web Platform',
     badge: 'Silver Medal SDGs',
-    image: 'vZof1gGz1Ai1u9phM6fyBBJJPrw.png',
+    image: '/projects/um-hijau.png',
     headline: 'Real-Time Environmental Telemetry & Water Conservation',
     detail:
       'Interactive IoT dashboard monitoring soil moisture, temperature sensors, automated watering schedules, and historical graphs.',
@@ -155,7 +157,7 @@ export const projects = [
     year: '2024',
     category: 'WordPress & UI/UX',
     badge: 'Client Production',
-    image: 'R9u6TrBZXNNtaug4GpPsKJTSDE.png',
+    image: '/projects/gudang-backstage.png',
     headline: 'Event Equipment & Technical Support Rental Platform',
     detail:
       'WordPress service catalog for Backstage Malang covering audio, lighting, stage setups, and streamlined client service requests.',
@@ -197,6 +199,7 @@ export const projects = [
   },
   {
     id: 'dysleximate',
+    image: '/projects/dysleximate.png',
     glow: '#e0693e',
     group: 'web',
     title: 'DyslexiMate',
@@ -229,7 +232,7 @@ export const projects = [
     year: '2022',
     category: 'UI/UX & CMS Redesign',
     badge: '5 Campus Portals',
-    image: 'NKyaZDznwEgawilZ3BpNItM1T4k.png',
+    image: '/projects/ft-um.png',
     headline: 'Data-Driven Portal Architecture for +59% Traffic',
     detail:
       'Revamped main FT UM faculty portal and 4 departmental websites, standardizing navigation and responsive templates.',
@@ -246,7 +249,7 @@ export const projects = [
     year: '2024',
     category: 'Full-Stack Web App',
     badge: 'Bronze Medal & IPR',
-    image: 'GPx5ndlkaRb5z9wniPDsscdr9Hs.png',
+    image: '/projects/sidikar.png',
     headline: 'Scaling MSME Commerce with Custom System Architecture',
     detail:
       'E-commerce and tourist platform supporting Kampung Wisata Keramik Dinoyo with UML scopes and full MySQL schema.',
@@ -266,7 +269,7 @@ export const projects = [
     year: '2025',
     category: 'Webflow CMS & Motion',
     badge: 'Dynamic CMS',
-    image: 'dVGwZYtcz9ZV2yx1zPm07qOBtpQ.png',
+    image: '/projects/flowzy.png',
     headline: 'Dynamic Webflow CMS with Conditional Filters & Marquee',
     detail:
       'Interactive Webflow site featuring marquee effects, sticky cards, step-point lines, dropdown toggles, and conditional CMS filtering.',
@@ -283,7 +286,7 @@ export const projects = [
     year: '2023',
     category: 'Browser Game & OOP',
     badge: 'OOP Game',
-    image: 'epdhyy9yAXgy0oZzdMelNkx545w.png',
+    image: '/projects/flappy-bro.png',
     headline: 'Object-Oriented Browser Game with Leaderboard',
     detail:
       'Modern browser adaptation of Flappy Bird built with OOP principles, character animations, obstacle mechanics, and leaderboard.',
@@ -524,6 +527,7 @@ export const projects = [
 export const offWall = [
   {
     id: 'bytesize',
+    image: '/projects/bytesize.png',
     glow: '#00b8c8',
     group: 'web',
     title: 'ByteSize',

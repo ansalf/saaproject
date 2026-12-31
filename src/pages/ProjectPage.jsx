@@ -183,7 +183,7 @@ function Gallery({ study, name }) {
   return (
     <section aria-label="Gallery" className="n-bleed grid gap-3 pt-3 lg:grid-cols-12">
       <Shot className="lg:col-span-7"><Mockup file={first} alt={`${name} shown on a device`} sizes="(min-width: 64rem) 57vw, 96vw" /></Shot>
-      <Shot className="lg:col-span-5"><Mockup file={second} alt={`Another page of ${name}`} sizes="(min-width: 64rem) 66vw, 96vw" /></Shot>
+      {/* <Shot className="lg:col-span-5"><Mockup file={second} alt={`Another page of ${name}`} sizes="(min-width: 64rem) 66vw, 96vw" /></Shot> */}
       {page && (
         <>
           <Shot tall className="n-stage grid place-items-center p-10 lg:col-span-5 lg:p-14" glow={project.glow}>

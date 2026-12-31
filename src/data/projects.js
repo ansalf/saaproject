@@ -500,6 +500,21 @@ export const projects = [
     stack: ['Webflow', 'CMS', 'Creative UI', 'Responsive Web'],
     links: [{ label: 'Visit website', url: 'https://thinkraven.com/' }],
   },
+  {
+    id: 'the-visual-folk',
+    glow: '#e11d48',
+    group: 'cms',
+    title: 'The Visual Folk',
+    hook: 'Brand storytelling & video',
+    year: '2025',
+    category: 'Creative Studio Web',
+    badge: 'Live Website',
+    image: '/projects/the-visual-folk.png',
+    headline: 'Brand Storytelling & Video Production Studio',
+    detail: 'A brand storytelling and video production studio website showcasing services, client logos, portfolio, and discovery calls.',
+    stack: ['Framer', 'Creative UI', 'Motion', 'Responsive Web'],
+    links: [{ label: 'Visit website', url: 'https://the-visual-folk.framer.website/' }],
+  },
 ]
 
 /**

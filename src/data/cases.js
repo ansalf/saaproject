@@ -235,6 +235,7 @@ const cases = {
     problem: 'International students often struggle with biased or fragmented UK study advice.',
     approach: 'Built a clean, structured Webflow CMS toolkit with intuitive navigation.',
     result: 'A responsive, live UK study preparation platform.',
+    gallery: ['/projects/myuniguide-2.png'],
   },
   inspirahoms: {
     role: 'Webflow development and editorial UI',
@@ -247,6 +248,7 @@ const cases = {
     problem: 'Presenting rich architectural photography without cluttering the browsing experience.',
     approach: 'Designed a responsive Webflow CMS gallery with editorial typography.',
     result: 'A live inspiration platform for Indonesian home design.',
+    gallery: ['/projects/inspirahoms-2.png'],
   },
   flowa: {
     role: 'Webflow development and animations',
@@ -259,6 +261,7 @@ const cases = {
     problem: 'Complex logistics workflows needed to feel simple and trustworthy to brands.',
     approach: 'Built a modern Webflow site with smooth animations and clear service breakdowns.',
     result: 'A live global logistics platform.',
+    gallery: ['/projects/flowa-2.png'],
   },
   trueshepherd: {
     role: 'Webflow development and CMS',
@@ -271,6 +274,7 @@ const cases = {
     problem: 'Communicating impact and mission clearly while making it easy to get involved.',
     approach: 'Built an accessible, responsive Webflow CMS site with clear storytelling.',
     result: 'A live nonprofit platform.',
+    gallery: ['/projects/trueshepherd-2.png'],
   },
   maxanit: {
     role: 'Webflow development and UI/UX',
@@ -283,6 +287,7 @@ const cases = {
     problem: 'Making technical curriculum and career paths easy to scan on any device.',
     approach: 'Structured a responsive Webflow CMS site with clear course modules.',
     result: 'A live EdTech platform for Maxanit Academy.',
+    gallery: ['/projects/maxanit-2.png'],
   },
   hypertide: {
     role: 'Webflow development and SaaS UI',
@@ -295,6 +300,7 @@ const cases = {
     problem: 'Technical email infrastructure concepts can overwhelm non-technical buyers.',
     approach: 'Crafted a crisp SaaS Webflow site with clean UI visuals and motion.',
     result: 'A live SaaS marketing platform.',
+    gallery: ['/projects/hypertide-2.png'],
   },
   stratbox: {
     role: 'Webflow development and interactive motion',
@@ -307,6 +313,7 @@ const cases = {
     problem: 'Translating executive strategy workflows into a compelling product story.',
     approach: 'Built a high-contrast SaaS Webflow site with interactive motion.',
     result: 'A live SaaS platform for Stratbox.',
+    gallery: ['/projects/stratbox-2.png'],
   },
   wordflow: {
     role: 'Webflow development and AI SaaS UI',
@@ -319,6 +326,7 @@ const cases = {
     problem: 'New AI search metrics needed an intuitive, modern presentation.',
     approach: 'Designed and built a responsive Webflow site with clean data visuals.',
     result: 'A live AI search intelligence platform.',
+    gallery: ['/projects/wordflow-2.png'],
   },
   thinkraven: {
     role: 'Webflow development and creative UI',
@@ -331,6 +339,20 @@ const cases = {
     problem: 'Balancing rich creative media with fast page loads and clean navigation.',
     approach: 'Built a responsive Webflow CMS agency showcase.',
     result: 'A live agency website for ThinkRaven.',
+    gallery: ['/projects/thinkraven-2.png'],
+  },
+  'the-visual-folk': {
+    role: 'Framer development and creative UI',
+    summary: 'Brand storytelling and video production studio website.',
+    about: {
+      what: 'A brand storytelling and video production studio website.',
+      who: 'Brands looking for video production, creative direction, and storytelling.',
+      focus: 'Showcasing video reels, client logos, and discovery call booking.',
+    },
+    problem: 'Presenting video production work with bold editorial pacing and smooth motion.',
+    approach: 'Built a responsive Framer showcase with clean typography and visual hierarchy.',
+    result: 'A live studio website on Framer.',
+    gallery: ['/projects/the-visual-folk-2.png'],
   },
 }
 

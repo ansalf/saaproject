@@ -1,11 +1,16 @@
 const CDN = 'https://framerusercontent.com/images/'
 // `scale-down-to` is the CDN's resize parameter; without it each file is a 2-5 MB, 4000px PNG.
-export const src = (file, width) => (file.startsWith('/') ? file : `${CDN}${file}?scale-down-to=${width}`)
+export const src = (file, width) => {
+  if (!file) return ''
+  return file.startsWith('/') ? file : `${CDN}${file}?scale-down-to=${width}`
+}
 
-export const srcSet = (file, large) =>
-  file.startsWith('/')
+export const srcSet = (file, large) => {
+  if (!file) return ''
+  return file.startsWith('/')
     ? `${file} 1280w`
     : [512, 1024, ...(large ? [1600, 2048] : [])].map((w) => `${src(file, w)} ${w}w`).join(', ')
+}
 
 /** Warms the cache for a full-stage picture, e.g. when its tab is hovered. */
 export function preloadProjectMedia(project, sizes) {

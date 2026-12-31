@@ -1,7 +1,7 @@
 /** All non-project copy. Caps: headings ≤ 5 words, body ≤ 30 words, labels ≤ 4 words. */
 
 export const CV_URL =
-  'https://drive.google.com/file/d/17wicIvK4N362VAKvpZLtCYJVhdV1Yr13/view?usp=sharing'
+'https://drive.google.com/file/d/14vru5Fl8yUUqOS7rMFFPLN-DHTRHd8A0/view?usp=sharing'
 export const EMAIL = 'anissaalifia15@gmail.com'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/anissa-alifia-2431071b4/'
 

@@ -3,6 +3,7 @@ import Preview from './Preview'
 
 /** Project card picture: the supplied screenshot if there is one, otherwise the usual preview. */
 export default function Thumb({ project, sizes }) {
+  if (project.image) return <Preview project={project} sizes={sizes} />
   const { capture } = project
   if (!capture) return <Preview project={project} sizes={sizes} />
   if (capture.phone) {

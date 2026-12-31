@@ -221,7 +221,6 @@ export const projects = [
   {
     id: 'faculty-portals',
     glow: '#d92f3c',
-    focus: { at: '50% 50%', zoom: 1.2 },
     group: 'cms',
     title: 'Engineering Faculty Portals Ecosystem',
     hook: '+59% traffic',
@@ -238,7 +237,6 @@ export const projects = [
   {
     id: 'sidikar',
     glow: '#2a5fd0',
-    focus: { at: '50% 50%', zoom: 1.2 },
     group: 'web',
     title: 'SIDIKAR: Dinoyo Ceramic MSMEs',
     hook: 'Bronze Medal & IPR',
@@ -274,7 +272,6 @@ export const projects = [
   {
     id: 'flappy-bro',
     glow: '#6bb52a',
-    focus: { at: '57% 47%', zoom: 1.5 },
     group: 'games',
     title: 'Flappy Bro',
     hook: 'OOP browser game',

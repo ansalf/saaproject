@@ -30,7 +30,6 @@ export const projects = [
   {
     id: 'stravy',
     glow: '#7a35ff',
-    shot: true,
     group: 'cms',
     title: 'Stravy',
     hook: 'Webflow + Lottie',
@@ -47,7 +46,6 @@ export const projects = [
   {
     id: 'seogorilla',
     glow: '#1f63ff',
-    shot: true,
     group: 'cms',
     title: 'SEOGorilla',
     hook: 'Full rebrand',
@@ -133,7 +131,6 @@ export const projects = [
   {
     id: 'um-hijau',
     glow: '#2f9d55',
-    shot: true,
     group: 'web',
     title: 'UM Hijau: Smart Soil Sensor Garden',
     hook: 'Silver Medal, SDGs',
@@ -150,7 +147,6 @@ export const projects = [
   {
     id: 'gudang-backstage',
     glow: '#12909c',
-    shot: true,
     group: 'cms',
     title: 'Gudang Backstage',
     hook: 'Live client production',
@@ -262,7 +258,6 @@ export const projects = [
   {
     id: 'flowzy',
     glow: '#a873ff',
-    shot: true,
     group: 'cms',
     title: 'Flowzy',
     hook: 'Dynamic Webflow CMS',

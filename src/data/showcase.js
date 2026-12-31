@@ -1,9 +1,9 @@
-import { projectById, projects } from './projects'
+import { projectById } from './projects'
 
 /** Copy and picks for the page sections. About, services and history come from anissa.framer.website. */
 
-/** Phones in the hero, first one in front. Automatically picks the 5 latest projects added. */
-export const heroProjects = projects.slice(-5).reverse()
+/** Phones in the hero, first one in front. They need public/work/<id>-phone.webp. */
+export const heroProjects = ['stravy', 'um-hijau', 'seogorilla', 'gudang-backstage', 'flowzy'].map((id) => projectById.get(id))
 
 export const intro = {
   headline: ['Zero', 'mid.'],
